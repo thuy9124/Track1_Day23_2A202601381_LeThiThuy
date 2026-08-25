@@ -65,10 +65,10 @@ graph LR
 
 ### 2. Kết luận Cadence (Chu kỳ sử dụng sản phẩm)
 - **Chu kỳ chốt:** **WEEKLY CADENCE (Chu kỳ Tuần — 7 ngày)**
-- **Lý do lựa chọn:**
-  - Không chọn *Daily Cadence* vì người học online đa phần là người đi làm/sinh viên bận rộn, không học mọi ngày trong tuần; việc gửi notification hàng ngày sẽ gây phiền toái (notification fatigue) dẫn đến tắt thông báo hoặc gỡ app.
+- **Lý do lựa chọn (Tuân thủ Luật #2 & #3):**
+  - Không ép *Daily Cadence* vì người học online đa phần là người đi làm/sinh viên bận rộn, không học mọi ngày trong tuần; việc gửi notification hàng ngày sẽ tạo ra nhịp quay lại "giả tạo" và gây phiền toái (notification fatigue) dẫn đến tắt thông báo hoặc gỡ app.
   - Không chọn *Monthly Cadence* vì khoảng cách quá dài, kiến thức bị mai một (Forgetting Curve), người học sẽ trượt các kỳ kiểm tra giữa kỳ.
-  - **Khung chu kỳ chuẩn (Weekly Bracket):** 1 tuần tính từ thứ Hai đến Chủ Nhật (hoặc khoảng cửa sổ trượt 7 ngày).
+  - **Khung chu kỳ chuẩn (Weekly Bracket):** Cửa sổ trượt 7 ngày hoặc chu kỳ tuần từ bài học mới đến hạn bài tập.
 
 ---
 
@@ -88,9 +88,9 @@ Hệ thống chỉ số toàn diện bao gồm 5 lớp chỉ số cấu thành:
             ▼                                  ▼                                  ▼
 ┌────────────────────────┐         ┌────────────────────────┐         ┌────────────────────────┐
 │   ACTIVATION METRIC    │         │   ENGAGEMENT METRIC    │         │   LEADING INDICATOR    │
-│ % Learner mới tạo note │         │ Số phiên review hoàn   │         │ % Highlight được gắn   │
-│ hoàn thành phiên       │         │ thành trung bình /     │         │ tag/comment & mở gợi ý │
-│ review trong 7 ngày đầu│         │ active learner / tuần  │         │ ôn tập trước deadline  │
+│ % Learner mới tạo note │         │ Số phiên review hoàn   │         │ Pre-deadline Review    │
+│ hoàn thành phiên       │         │ thành trung bình /     │         │ Intent Rate (Mở gợi ý  │
+│ review trong 7 ngày đầu│         │ active learner / tuần  │         │ ôn tập trước deadline) │
 └────────────────────────┘         └────────────────────────┘         └────────────────────────┘
                                                │
                                                ▼
@@ -111,7 +111,7 @@ Hệ thống chỉ số toàn diện bao gồm 5 lớp chỉ số cấu thành:
 - **Tên chỉ số:** **7-Day First Verified Review Completion Rate**
 - **Công thức:**
   $$\text{Activation Rate} = \frac{\text{Số người dùng mới tạo note hoàn thành } \ge 1 \text{ phiên review trong 7 ngày}}{\text{Tổng số người dùng mới tạo note trong 7 ngày}} \times 100\%$$
-- **Target:** $\ge 45\%$ (đạt ngưỡng PMF sơ bộ cho tính năng).
+- **Target:** $\ge 45\%$ (ngưỡng chuyển đổi từ passive recorder sang active reviewer).
 
 ### 3. Engagement Metric
 - **Tên chỉ số:** **Review Depth & Frequency**
@@ -176,23 +176,24 @@ graph TD
 - **Step 3 (Reward):** Nhận được lời cảm ơn, tương tác tích cực từ bạn bè.
 - **Step 4 (Investment):** Bạn học chưa dùng VLearn bấm vào link xem, thấy bản tóm tắt có nguồn chuẩn xác nên đăng ký tài khoản VLearn mới để học cùng.
 
-### 3. Metric Hypothesis (Giả thuyết đo lường tác động)
-> **Giả thuyết:** "Nếu triển khai Inner Retention Loop với cơ chế kích hoạt **Smart Digest 48h trước Deadline**, tỷ lệ hoàn thành Core Action trong tuần đầu tiên (**W1 Retention**) sẽ tăng từ **18% lên $\ge 40\%$**, đồng thời kéo theo tỷ lệ nộp bài tập đúng hạn tăng **25%** so với nhóm đối chứng không nhận Smart Digest."
+### 3. Metric Hypothesis (Tuân thủ Luật #5: Loop là giả thuyết, metric là phép thử)
+> **Giả thuyết cho Loop 1:** "Nếu triển khai Inner Retention Loop với cơ chế kích hoạt **Smart Digest 48h trước Deadline**, tỷ lệ hoàn thành Core Action trong tuần đầu tiên (**W1 Retention**) sẽ tăng từ **18% lên $\ge 40\%$**, đồng thời kéo theo tỷ lệ nộp bài tập đúng hạn tăng **25%** so với nhóm đối chứng không nhận Smart Digest."  
+> **Giả thuyết cho Loop 2:** "Nếu cho phép chia sẻ Study Sheet có liên kết nguồn, mỗi active reviewer sẽ tạo ra hệ số lan truyền $K$-factor $= 0.25$, đóng góp $15\%$ số lượng người dùng kích hoạt mới hàng tháng mà không tốn chi phí Marketing trả phí."
 
 ---
 
 ## 06. TRACKING NHANH (6 EVENTS + 2 ACCEPTANCE CRITERIA)
 
-### 1. Bảng Data Tracking Schema (6 Events)
+### 1. Bảng Data Tracking Schema (Tuân thủ Luật #4: Mọi event phải map về 1 metric)
 
-| STT | Event Name | Trigger Moment | Key Properties (Payload) |
-|:---:|---|---|---|
-| **1** | `note_highlight_created` | Khi người học bôi đen văn bản và lưu highlight hoặc bấm tạo ghi chú mới. | `user_id`, `course_id`, `lesson_id`, `highlight_length`, `has_note_text` (bool), `timestamp` |
-| **2** | `review_session_initiated` | Khi người học click mở trang AI Review Hub hoặc bấm vào thông báo Smart Digest. | `user_id`, `session_id`, `entry_point` (notification / direct_nav / banner), `timestamp` |
-| **3** | `source_context_viewed` | Khi người học click vào nút "Xem nguồn" của một mục kiến thức để nhảy đến slide/video gốc. | `user_id`, `session_id`, `item_id`, `source_type` (slide / transcript / note), `timestamp` |
-| **4** | `ai_suggestion_actioned` | Khi người học tương tác với một mục do AI tạo (Chấp nhận, Sửa từ ngữ, hoặc Xóa/Từ chối). | `user_id`, `session_id`, `item_id`, `action_type` (`accepted` / `edited` / `rejected`), `timestamp` |
-| **5** | `review_session_completed` *(Core Event)* | Khi người học bấm nút "Xác nhận đã ôn tập" sau khi đã xem xét nội dung. | `user_id`, `session_id`, `course_id`, `duration_seconds`, `verified_items_count`, `timestamp` |
-| **6** | `study_summary_shared` | Khi người học bấm nút chia sẻ link bản tổng hợp/thẻ ôn tập ra bên ngoài. | `user_id`, `session_id`, `share_channel` (`copy_link` / `zalo` / `facebook`), `timestamp` |
+| STT | Event Name | Trigger Moment | Key Properties (Payload) | **Mapped Metric (Metric thụ hưởng)** |
+|:---:|---|---|---|---|
+| **1** | `note_highlight_created` | Khi người học bôi đen văn bản và lưu highlight hoặc bấm tạo ghi chú mới. | `user_id`, `course_id`, `lesson_id`, `highlight_length`, `has_note_text` (bool), `timestamp` | **User Base Cohort Definition** & **Activation Denominator** |
+| **2** | `review_session_initiated` | Khi người học click mở trang AI Review Hub hoặc bấm vào thông báo Smart Digest. | `user_id`, `session_id`, `entry_point` (notification / direct_nav / banner), `timestamp` | **Pre-deadline Review Intent Rate** & **Review Abandonment Rate** |
+| **3** | `source_context_viewed` | Khi người học click vào nút "Xem nguồn" của một mục kiến thức để nhảy đến slide/video gốc. | `user_id`, `session_id`, `item_id`, `source_type` (slide / transcript / note), `timestamp` | **Source Verification Ratio** & **P95 Response Latency** |
+| **4** | `ai_suggestion_actioned` | Khi người học tương tác với một mục do AI tạo (Chấp nhận, Sửa từ ngữ, hoặc Xóa/Từ chối). | `user_id`, `session_id`, `item_id`, `action_type` (`accepted` / `edited` / `rejected`), `timestamp` | **AI Hallucination / Rejection Rate (Counter Metric)** |
+| **5** | `review_session_completed` *(Core Event)* | Khi người học bấm nút "Xác nhận đã ôn tập" sau khi đã xem xét nội dung. | `user_id`, `session_id`, `course_id`, `duration_seconds`, `verified_items_count`, `timestamp` | **North Star Metric (WAVR)** & **Weekly Retention** |
+| **6** | `study_summary_shared` | Khi người học bấm nút chia sẻ link bản tổng hợp/thẻ ôn tập ra bên ngoài. | `user_id`, `session_id`, `share_channel` (`copy_link` / `zalo` / `facebook`), `timestamp` | **Outer Growth Loop Viral Rate (K-factor)** |
 
 ### 2. Hai Tiêu chuẩn Chấp nhận (Acceptance Criteria) cho Telemetry
 
@@ -214,3 +215,15 @@ graph TD
 | **v1.0** | **Core Action:** Chọn hành vi `note_highlight_created` (Tạo note/highlight mới). | **Chuyển thành:** `review_session_completed` (Hoàn thành phiên ôn tập có đối chiếu nguồn). | Tạo note chỉ là hành vi đầu vào (input), rất nhiều học viên highlight xong nhưng không bao giờ mở lại. Giá trị học tập chỉ phát sinh khi có hành vi ôn tập và củng cố (retrieval practice). |
 | **v1.1** | **Cadence:** Đo lường theo **Daily Cadence** (DAU / Daily Reviews). | **Chuyển thành:** **Weekly Cadence** (WAU / 7-Day bracket). | Người học online học theo tuần. Việc ép chỉ số theo ngày dẫn đến tính năng gửi push notification hàng ngày gây phiền toái cho người học, làm tăng tỷ lệ unsubscribe tới 34%. |
 | **v1.2** | **Metric System:** Chỉ đo số lượng lượt review thành công. | **Bổ sung:** Counter Metric `ai_suggestion_rejection_rate` và `source_context_viewed`. | Đảm bảo tính trung thực và trách nhiệm (Responsible AI). Nếu AI tóm tắt sai mà người học không có công cụ đối chiếu nguồn, sản phẩm sẽ gây hại cho kết quả học tập của người dùng. |
+
+---
+
+## 08. TỰ SOI LỖI THEO 5 LUẬT CỦA BÀI LAB (SELF-CHECK AUDIT)
+
+| Luật của bài lab | Tự kiểm định trong bài làm | Kết luận |
+|---|---|:---:|
+| **Luật 1: Metric đi từ use case lên** | NSM được xây dựng từ bài toán ôn tập bài học marketing của learner, không sao chép DAU/MAU chung chung từ các app mạng xã hội. | **ĐẠT** |
+| **Luật 2: Nurture chỉ khuếch đại nature** | Thông báo Smart Digest chỉ gửi 48h trước hạn nộp bài tập tuần (đúng thời điểm người học có nhu cầu tự nhiên ôn bài), không tạo thông báo vô cớ. | **ĐẠT** |
+| **Luật 3: Không ép daily habit** | Toàn bộ hệ thống Retention và NSM được thiết kế theo **Weekly Cadence**, tuyệt đối không ép buộc người đi làm/học sinh phải online hàng ngày. | **ĐẠT** |
+| **Luật 4: Mọi event phải map về một metric** | Toàn bộ 6 events trong bảng Tracking Schema đều có cột **Mapped Metric** tương ứng (không có event thừa). | **ĐẠT** |
+| **Luật 5: Loop là giả thuyết, metric là phép thử** | Cả Loop 1 và Loop 2 đều đi kèm **Metric Hypothesis** định lượng cụ thể về tác động lên W1 Retention và K-factor. | **ĐẠT** |
