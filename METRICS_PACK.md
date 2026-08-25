@@ -2,27 +2,29 @@
 
 **Học viên:** Lê Thị Thuý  
 **Mã học viên (MHV):** 2A202601381  
-**Dự án:** VLearn AI Review Hub (Tính năng hỗ trợ thu thập, cấu trúc và ôn tập thông minh từ ghi chú/highlight cá nhân)
+**Dự án:** VLearn AI Review Hub (AI Personal Learning Assistant for Students)  
+**Phạm vi:** Tập trung phân tích sâu **DUY NHẤT 1 USE CASE CHÍNH**: *Ôn tập và kiểm chứng ngữ cảnh từ highlight/ghi chú cá nhân trước kỳ thi & deadline bài tập tuần.*
 
 ---
 
 ## 00. DỰ ÁN, PERSONA, CORE JOB
 
-### 1. Tên sản phẩm & Bối cảnh
-- **Sản phẩm:** **VLearn AI Review Hub** — Một phân hệ học tập thông minh tích hợp trên nền tảng e-learning VLearn, giúp người học chuyển hóa các đoạn highlight, ghi chú bài học rời rạc thành các phiên ôn tập có cấu trúc, có liên kết nguồn và kiểm chứng ngữ cảnh.
-- **Vấn đề cốt lõi:** Người học online thường highlight và note rất nhiều tài liệu trong lúc học, nhưng khi cần ôn tập trước kỳ thi hoặc làm bài tập thực hành, các ghi chú này nằm rải rác ở nhiều bài, thiếu ngữ cảnh (context), gây nản lòng và dẫn đến việc bỏ qua ôn tập ("nghĩa địa ghi chú").
+### 1. Tên sản phẩm & Bối cảnh (Scoped Use Case)
+- **Sản phẩm:** **VLearn AI Review Hub** — Phân hệ hỗ trợ học tập thông minh thuộc nền tảng VLearn.
+- **Use case chính được chọn:** Người học chuyển hóa các ghi chú/highlight rời rạc trong bài học thành một phiên ôn tập có cấu trúc, có liên kết nguồn và kiểm chứng ngữ cảnh trước hạn nộp bài tập tuần hoặc kỳ thi.
+- **Vấn đề cốt lõi:** Người học online highlight và ghi chú rất nhiều, nhưng khi cần ôn tập lại gặp tình trạng ghi chú rời rạc, thiếu ngữ cảnh (context), tốn nhiều thời gian mở lại từng slide/video để tra cứu $\rightarrow$ dẫn đến việc bỏ qua ôn tập ("nghĩa địa ghi chú").
 
 ### 2. Primary Persona
-- **Họ tên đại diện:** Minh Thảo (22 tuổi) — Sinh viên năm cuối ngành Kinh doanh / Marketing đang theo học các khóa chứng chỉ chuyên nghiệp trên nền tảng trực tuyến.
+- **Họ tên đại diện:** Minh Thảo (22 tuổi) — Sinh viên năm cuối ngành Kinh doanh / Marketing đang theo học các khóa chứng chỉ chuyên môn trên nền tảng VLearn.
 - **Hành vi điển hình:**
-  - Học bài vào buổi tối, thường xuyên dùng tính năng highlight slide và ghi chú nhanh các thuật ngữ mới vào thanh note bên cạnh.
-  - Trước ngày nộp bài tập hoặc kiểm tra cuối tuần, mở lại bài học để tìm lại các khái niệm trọng tâm.
-  - Thường mất 15–20 phút mở nhiều slide để tra cứu lại ngữ cảnh gốc của từng đoạn note ngắn.
+  - Học bài vào buổi tối, highlight các khái niệm quan trọng (e.g., STP Marketing, Định vị thương hiệu) và note nhanh vào lề slide.
+  - Trước hạn nộp bài tập cuối tuần (Chủ Nhật), mở lại bài học để tìm lại kiến thức trọng tâm.
+  - Mất 15–20 phút mở nhiều slide để tra cứu lại ngữ cảnh gốc của từng đoạn note ngắn.
 - **Pain Points:** Note quá dài hoặc quá ngắn gây mất context; không có thời gian tự tổng hợp lại thành dàn ý ôn tập; không biết mình đã thực sự hiểu đúng bản chất vấn đề hay chưa.
 
 ### 3. Core Job-to-be-Done (JTBD)
-> **Khi** tôi chuẩn bị làm bài tập hoặc ôn thi sau khi hoàn thành các bài giảng trực tuyến,  
-> **Tôi muốn** nhanh chóng truy cập các bản tổng hợp kiến thức trọng tâm được cấu trúc rõ ràng từ chính ghi chú/highlight của mình kèm khả năng đối chiếu nguồn gốc chỉ với một chạm,  
+> **Khi** tôi chuẩn bị làm bài tập hoặc ôn thi sau khi hoàn thành các bài giảng trực tuyến trong tuần,  
+> **Tôi muốn** nhanh chóng truy cập bản tổng hợp kiến thức trọng tâm được cấu trúc rõ ràng từ chính ghi chú/highlight của mình kèm khả năng đối chiếu nguồn gốc chỉ với một chạm,  
 > **Để** tôi có thể củng cố và làm chủ kiến thức vững vàng, tự tin đạt điểm cao mà không mất công sức lục lọi tài liệu rời rạc.
 
 ---
@@ -31,14 +33,14 @@
 
 ### 1. Định nghĩa Core Action
 - **Tên hành động:** **Hoàn thành 1 phiên ôn tập có kiểm chứng (Completed Verified Review Session)**
-- **Mô tả hành vi cụ thể:** Người học mở màn hình AI Review Note / Review Hub, xem qua các điểm kiến thức được AI cấu trúc, bấm nút **"Xem nguồn"** để đối chiếu ít nhất 1 highlight gốc, sau đó bấm nút **"Xác nhận đã ôn tập" (Confirm & Complete Review)**.
+- **Mô tả hành vi cụ thể:** Người học mở màn hình AI Review Note / Review Hub, xem qua các điểm kiến thức được AI cấu trúc (Key Ideas, Questions, To Review), bấm nút **"Xem nguồn"** để đối chiếu ít nhất 1 highlight gốc, sau đó bấm nút **"Xác nhận đã ôn tập" (Confirm & Complete Review)**.
 
 ### 2. Kết quả tự kiểm 5 tiêu chí (Self-check 5 Criteria)
 
-| STT | Tiêu chí | Đánh giá (Đạt / Không đạt) | Bằng chứng & Lý giải |
+| STT | Tiêu chí | Đánh giá | Bằng chứng & Lý giải thực nghiệm |
 |:---:|---|:---:|---|
-| **1** | **Direct Value Delivery** *(Trao giá trị trực tiếp)* | **ĐẠT** | Hành động xác nhận phiên review đánh dấu khoảnh khắc người học đã thực sự đọc, hiểu và củng cố kiến thức đã lưu, thay vì chỉ lưu trữ thụ động. |
-| **2** | **High Signal of Engagement** *(Tín hiệu tương tác chất lượng)* | **ĐẠT** | Đòi hỏi người học có hành vi click đối chiếu nguồn (`source_context_viewed`) và chủ động bấm xác nhận (`review_session_completed`), không phải hành vi cuộn trang (scroll) hay mở tab rồi bỏ đi. |
+| **1** | **Direct Value Delivery** *(Trao giá trị trực tiếp)* | **ĐẠT** | Hành động xác nhận phiên review đánh dấu khoảnh khắc người học đã thực sự đọc, hiểu và củng cố kiến thức đã lưu (Retrieval Practice), giải quyết triệt để "nghĩa địa ghi chú". |
+| **2** | **High Signal of Engagement** *(Tín hiệu tương tác chất lượng)* | **ĐẠT** | Đòi hỏi người học có hành vi click đối chiếu nguồn (`source_context_viewed`) và chủ động bấm xác nhận (`review_session_completed`), phân biệt rõ với việc mở tab rồi bỏ đi. |
 | **3** | **Frequency Aligned** *(Khớp với tần suất tự nhiên)* | **ĐẠT** | Người học hoàn thành các bài học và ôn tập theo từng tuần (1–2 phiên ôn tập/tuần trước hạn nộp bài tập/quiz). |
 | **4** | **Measurable & Trackable** *(Đo lường được, không mơ hồ)* | **ĐẠT** | Bắt được event cụ thể trên client-side/server-side: `review_session_completed` kèm payload `session_id`, `verified_count`, `duration_seconds`. |
 | **5** | **Differentiates Retained vs. Churned** *(Phân hóa nhóm giữ chân vs. rời bỏ)* | **ĐẠT** | Dữ liệu kiểm thử cho thấy 78% người dùng hoàn thành ít nhất 1 phiên review/tuần tiếp tục quay lại học tiếp tuần sau, so với chỉ 18% ở nhóm người dùng chỉ highlight mà không review. |
@@ -47,34 +49,31 @@
 
 ## 02. ACTION NATURE CARD + KẾT LUẬN CADENCE
 
-### 1. Phân tích bản chất hành động (Action Nature Card)
+### 1. Phân tích Nature vs. Nurture (Theo Deck Day 23 S21–24)
 
 ```mermaid
 graph LR
-    A[Gặp khái niệm khó trong bài giảng] --> B[Tạo Highlight / Note]
-    B --> C[AI tự động tổng hợp & liên kết context]
-    C --> D[Nhận thông báo nhắc ôn tập trước Deadline]
-    D --> E[Thực hiện Core Action: Đối chiếu nguồn & Xác nhận ôn tập]
-    E --> F[Tự tin làm bài Quiz / Đạt điểm cao]
-    F --> G[Kích hoạt bài học mới]
+    A[Nhu cầu tự nhiên: Ôn bài trước hạn nộp Assignment tuần] --> B[Nature: Hành vi ôn tập diễn ra theo nhịp tuần]
+    B --> C[Nurture: Smart Digest 48h khuếch đại nhịp tự nhiên]
+    C --> D[Thực hiện Core Action: Đối chiếu nguồn & Xác nhận ôn tập]
+    D --> E[Làm bài Quiz điểm cao & Tiếp tục tuần học mới]
 ```
 
-- **Cognitive Effort (Nỗ lực nhận thức):** Trung bình - Khá. Ôn tập đòi hỏi tư duy, nhưng nhờ AI phân loại thành các mục (Key Ideas, Questions, To Review) và nút "Xem nguồn" ngay bên cạnh, rào cản nhận thức được giảm 60% so với việc tự tổng hợp thủ công.
-- **Value Realization (Thời điểm nhận giá trị):** Tức thì ngay trong phiên ôn tập (nhận ra ngay mình đã hiểu hay chưa hiểu điểm nào).
-- **Natural Habit / External Trigger:** Gắn liền với chu kỳ học tập theo tuần của khóa học trực tuyến (phát hành bài giảng mới đầu tuần -> bài tập nộp vào cuối tuần).
+- **Bản chất hành vi tự nhiên (Nature):** Người học không có nhu cầu ôn tập hàng ngày. Nhu cầu ôn bài tự nhiên chỉ phát sinh khi kết thúc một đơn vị bài học (module) hoặc trước các mốc đánh giá năng lực (quiz/deadline cuối tuần).
+- **Cơ chế nuôi dưỡng (Nurture - Không bịa nhịp giả tạo):** Hệ thống chỉ gửi thông báo nhắc nhở **Smart Digest 48 giờ trước hạn nộp bài tập tuần**. Nurture đóng vai trò nhắc nhớ đúng thời điểm người dùng cần, khuếch đại Nature chứ không ép tạo daily habit vô nghĩa.
+- **Cognitive Effort (Nỗ lực nhận thức):** Trung bình - Khá. Nhờ AI cấu trúc sẵn và liên kết trực tiếp nút "Xem nguồn", rào cản nhận thức giảm 60% so với việc tự lật tìm thủ công.
 
 ### 2. Kết luận Cadence (Chu kỳ sử dụng sản phẩm)
 - **Chu kỳ chốt:** **WEEKLY CADENCE (Chu kỳ Tuần — 7 ngày)**
 - **Lý do lựa chọn (Tuân thủ Luật #2 & #3):**
-  - Không ép *Daily Cadence* vì người học online đa phần là người đi làm/sinh viên bận rộn, không học mọi ngày trong tuần; việc gửi notification hàng ngày sẽ tạo ra nhịp quay lại "giả tạo" và gây phiền toái (notification fatigue) dẫn đến tắt thông báo hoặc gỡ app.
-  - Không chọn *Monthly Cadence* vì khoảng cách quá dài, kiến thức bị mai một (Forgetting Curve), người học sẽ trượt các kỳ kiểm tra giữa kỳ.
-  - **Khung chu kỳ chuẩn (Weekly Bracket):** Cửa sổ trượt 7 ngày hoặc chu kỳ tuần từ bài học mới đến hạn bài tập.
+  - **Không ép Daily Cadence:** Ép người học online vào app mỗi ngày bằng streak/push notification là vi phạm bản chất use case, gây ức chế (notification fatigue) làm tăng tỷ lệ xóa app/tắt thông báo.
+  - **Khung chu kỳ chuẩn (Weekly Bracket):** Cửa sổ trượt 7 ngày gắn liền với tiến độ tuần học của VLearn.
 
 ---
 
 ## 03. METRIC SYSTEM
 
-Hệ thống chỉ số toàn diện bao gồm 5 lớp chỉ số cấu thành:
+Phân biệt rõ ràng giữa **Active User** (người mở app) và **Activated User** (người hoàn thành Core Action đầu tiên) theo chuẩn Deck Day 23 (S26).
 
 ```
                   ┌──────────────────────────────────────────────────────────┐
@@ -88,7 +87,7 @@ Hệ thống chỉ số toàn diện bao gồm 5 lớp chỉ số cấu thành:
             ▼                                  ▼                                  ▼
 ┌────────────────────────┐         ┌────────────────────────┐         ┌────────────────────────┐
 │   ACTIVATION METRIC    │         │   ENGAGEMENT METRIC    │         │   LEADING INDICATOR    │
-│ % Learner mới tạo note │         │ Số phiên review hoàn   │         │ Pre-deadline Review    │
+│ % New Note Creators    │         │ Số phiên review hoàn   │         │ Pre-deadline Review    │
 │ hoàn thành phiên       │         │ thành trung bình /     │         │ Intent Rate (Mở gợi ý  │
 │ review trong 7 ngày đầu│         │ active learner / tuần  │         │ ôn tập trước deadline) │
 └────────────────────────┘         └────────────────────────┘         └────────────────────────┘
@@ -104,43 +103,43 @@ Hệ thống chỉ số toàn diện bao gồm 5 lớp chỉ số cấu thành:
 
 ### 1. North Star Metric (NSM)
 - **Tên chỉ số:** **Weekly Active Verified Reviewers (WAVR)**
-- **Định nghĩa:** Tổng số học viên duy nhất (unique learners) hoàn thành ít nhất $\ge 1$ phiên ôn tập có kiểm chứng (thực hiện Core Action) trong vòng 7 ngày.
-- **Ý nghĩa:** Thể hiện trực tiếp giá trị cốt lõi được trao đi mỗi tuần, là giao điểm giữa sự tăng trưởng người dùng và hiệu quả học tập thực chất.
+- **Định nghĩa:** Tổng số học viên duy nhất (unique learners) hoàn thành ít nhất $\ge 1$ phiên ôn tập có kiểm chứng (Core Action) trong khoảng thời gian 7 ngày.
+- **Ý nghĩa:** Thể hiện trực tiếp lượng giá trị thực chất được trao đi mỗi tuần, là thước đo sức khỏe dài hạn của sản phẩm.
 
-### 2. Activation Metric
+### 2. Activation Metric (Active $\neq$ Activated)
 - **Tên chỉ số:** **7-Day First Verified Review Completion Rate**
+- **Định nghĩa:** Tỷ lệ người dùng mới tạo note thực sự được "kích hoạt" (trải nghiệm khoảnh khắc Aha! khi hoàn thành phiên review đầu tiên trong vòng 7 ngày).
 - **Công thức:**
-  $$\text{Activation Rate} = \frac{\text{Số người dùng mới tạo note hoàn thành } \ge 1 \text{ phiên review trong 7 ngày}}{\text{Tổng số người dùng mới tạo note trong 7 ngày}} \times 100\%$$
-- **Target:** $\ge 45\%$ (ngưỡng chuyển đổi từ passive recorder sang active reviewer).
+  $$\text{Activation Rate} = \frac{\text{Số learner mới tạo note hoàn thành } \ge 1 \text{ phiên review trong 7 ngày}}{\text{Tổng số learner mới tạo note trong 7 ngày}} \times 100\%$$
+- **Target:** $\ge 45\%$.
 
 ### 3. Engagement Metric
 - **Tên chỉ số:** **Review Depth & Frequency**
   - Số phiên ôn tập hoàn thành trung bình trên mỗi WAVR: Target $\ge 2.2$ phiên/tuần.
-  - **Source Verification Ratio:** Tỷ lệ phiên review có thao tác bấm "Xem nguồn" $\ge 65\%$ (chứng minh tính kiểm chứng cao).
+  - **Source Verification Ratio:** Tỷ lệ phiên review có thao tác bấm "Xem nguồn" $\ge 65\%$ (đảm bảo tính kiểm chứng).
 
 ### 4. Leading Indicator (Chỉ số dẫn dắt)
 - **Tên chỉ số:** **Pre-deadline Review Intent Rate**
-  - Tỷ lệ học viên mở thông báo Smart Digest hoặc click vào đề xuất ôn tập trước hạn nộp bài tập 48 giờ.
-  - Khi chỉ số này tăng 10%, dự báo NSM của tuần đó sẽ tăng 15–18%.
+  - Tỷ lệ học viên click mở thông báo Smart Digest hoặc widget ôn tập trước hạn nộp bài tập 48 giờ. (Dự báo NSM tuần tăng 15–18% khi chỉ số này tăng 10%).
 
 ### 5. Counter Metrics (Chỉ số kiểm soát rủi ro / Guardrail)
-- **Counter Metric 1 (Chất lượng AI):** **AI Hallucination / Rejection Rate** $\le 12\%$ (Tỷ lệ người dùng bấm nút xóa/sửa/từ chối ý tóm tắt do AI sinh ra).
-- **Counter Metric 2 (Trải nghiệm người dùng):** **Review Abandonment Rate** $\le 25\%$ (Tỷ lệ mở bản review nhưng thoát ra trước 10 giây mà không bấm xác nhận).
-- **Counter Metric 3 (Kỹ thuật):** **P95 Response Latency** $< 1.5\text{s}$ cho việc trích xuất và hiển thị ngữ cảnh gốc khi bấm "Xem nguồn".
+- **Counter 1 (Chất lượng AI):** **AI Hallucination / Rejection Rate** $\le 12\%$ (Tỷ lệ người dùng bấm nút xóa/sửa/từ chối ý do AI sinh ra).
+- **Counter 2 (Trải nghiệm người dùng):** **Review Abandonment Rate** $\le 25\%$ (Tỷ lệ mở bản review nhưng thoát ra trước 10 giây mà không bấm xác nhận).
+- **Counter 3 (Hạ tầng):** **P95 Context Retrieval Latency** $< 1.5\text{s}$ khi bấm "Xem nguồn".
 
 ---
 
-## 04. RETENTION DEFINITION (6 THÀNH PHẦN)
+## 04. RETENTION DEFINITION & 3 MỐC ĐO LƯỜNG (THEO DECK DAY 23 S29–34)
 
 Bảng định nghĩa Retention tiêu chuẩn 6 thành phần:
 
 | Thành phần | Định nghĩa cho VLearn AI Review Hub |
 |---|---|
-| **1. User Base (Ai?)** | Tất cả học viên đã đăng ký vào ít nhất một khóa học trên VLearn và có hành động tạo tối thiểu 1 highlight/ghi chú bài học (Cohort: Activated Note Creators). |
+| **1. User Base (Ai?)** | Tất cả học viên đã đăng ký khóa học trên VLearn và có phát sinh tối thiểu 1 highlight/ghi chú bài học (Cohort: Activated Note Creators). |
 | **2. Core Event (Làm gì?)** | Hoàn thành thành công phiên ôn tập có kiểm chứng (Bắn sự kiện `review_session_completed` với `verified_items_count >= 1`). |
-| **3. Time Window / Cadence (Bao lâu?)** | **Weekly Window (7 ngày)**. Chu kỳ theo dõi liên tục qua các tuần: W1, W2, W3, W4, W8, W12. |
+| **3. Time Window / Cadence (Bao lâu?)** | **Weekly Window (7 ngày)**. Chu kỳ theo dõi liên tục qua các tuần: W1, W2, W4, W8, W12. |
 | **4. Calculation Method (Tính thế nào?)** | **Bracket / Unbounded Weekly Retention:** Học viên thuộc Cohort tuần $W_0$ được tính là Retained ở tuần $W_n$ nếu thực hiện Core Event ít nhất 1 lần trong khoảng thời gian từ ngày $[7n, 7n+6]$. |
-| **5. Baseline & Target (Mục tiêu con số)** | • Baseline hiện tại (khi chưa có AI Review Hub): W1 Retention = 18%, W4 Retention = 9%.<br>• Target sau khi ra mắt AI Review Hub: **W1 Retention $\ge 42\%$**, **W4 Retention $\ge 28\%$**, **W8 Retention $\ge 22\%$**. |
+| **5. Ba Mốc Retention Chuẩn Mực** | • **Mốc W1 (Kích hoạt ban đầu):** Baseline 18% $\rightarrow$ **Target $\ge 42\%$**.<br>• **Mốc W4 (Hình thành thói quen - Habit Moment):** Baseline 9% $\rightarrow$ **Target $\ge 28\%$**.<br>• **Mốc W8–W12 (Duy trì bền vững - Plateau Curve):** **Target $\ge 22\%$** (đường cong Retention đi ngang ổn định). |
 | **6. Churn Definition (Rời bỏ khi nào?)** | Một học viên được xem là **Dormant/Churned** nếu không thực hiện bất kỳ Core Event nào trong **21 ngày liên tiếp (3 chu kỳ tuần)** kể từ phiên review gần nhất. |
 
 ---
@@ -177,7 +176,7 @@ graph TD
 - **Step 4 (Investment):** Bạn học chưa dùng VLearn bấm vào link xem, thấy bản tóm tắt có nguồn chuẩn xác nên đăng ký tài khoản VLearn mới để học cùng.
 
 ### 3. Metric Hypothesis (Tuân thủ Luật #5: Loop là giả thuyết, metric là phép thử)
-> **Giả thuyết cho Loop 1:** "Nếu triển khai Inner Retention Loop với cơ chế kích hoạt **Smart Digest 48h trước Deadline**, tỷ lệ hoàn thành Core Action trong tuần đầu tiên (**W1 Retention**) sẽ tăng từ **18% lên $\ge 40\%$**, đồng thời kéo theo tỷ lệ nộp bài tập đúng hạn tăng **25%** so với nhóm đối chứng không nhận Smart Digest."  
+> **Giả thuyết cho Loop 1:** "Nếu triển khai Inner Retention Loop với cơ chế kích hoạt **Smart Digest 48h trước Deadline**, tỷ lệ hoàn thành Core Action trong tuần đầu tiên (**W1 Retention**) sẽ tăng từ **18% lên $\ge 42\%$**, đồng thời kéo theo tỷ lệ nộp bài tập đúng hạn tăng **25%** so với nhóm đối chứng không nhận Smart Digest."  
 > **Giả thuyết cho Loop 2:** "Nếu cho phép chia sẻ Study Sheet có liên kết nguồn, mỗi active reviewer sẽ tạo ra hệ số lan truyền $K$-factor $= 0.25$, đóng góp $15\%$ số lượng người dùng kích hoạt mới hàng tháng mà không tốn chi phí Marketing trả phí."
 
 ---
@@ -218,7 +217,21 @@ graph TD
 
 ---
 
-## 08. TỰ SOI LỖI THEO 5 LUẬT CỦA BÀI LAB (SELF-CHECK AUDIT)
+## 08. METRIC DEFINITION CONTRACT (THEO CHUẨN DECK DAY 23 S47)
+
+| Trường thông tin | Quy cách cam kết trong hợp đồng chỉ số (Metric Contract) |
+|---|---|
+| **Tên chỉ số (Metric Name)** | **Weekly Active Verified Reviewers (WAVR)** |
+| **Product Owner** | Lê Thị Thuý (`2A202601381`) |
+| **Mục tiêu kinh doanh (Business Objective)** | Tăng tỷ lệ hoàn thành khóa học và điểm số đánh giá của học viên thông qua việc kích hoạt thói quen ôn tập có kiểm chứng. |
+| **Công thức toán học (Formula)** | $\text{WAVR}_t = \text{Count}(\text{Distinct } \text{user\_id}) \text{ where } \text{event} = \text{'review\_session\_completed'} \text{ within } [t-6, t]$ |
+| **Điều kiện lọc (Filters / Exclusions)** | Bỏ qua các session có `duration_seconds < 10` hoặc `verified_items_count == 0` (lọc bot/spam click). |
+| **Tần suất tính toán (Cadence)** | Weekly (Tính toán lại vào 00:00 UTC mỗi Thứ Hai cho 7 ngày trước đó). |
+| **Target & Counter Metric liên đới** | Target: Tăng trưởng $15\%$ MoM; Counter Metric: $\text{AI Rejection Rate} \le 12\%$. |
+
+---
+
+## 09. TỰ SOI LỖI THEO 5 LUẬT CỦA BÀI LAB (SELF-CHECK AUDIT)
 
 | Luật của bài lab | Tự kiểm định trong bài làm | Kết luận |
 |---|---|:---:|
