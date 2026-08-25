@@ -11,8 +11,6 @@
 ## 2. Link tệp Metrics Pack
 
 - **Tệp Metrics Pack trên Repository:** [Xem METRICS_PACK.md](./METRICS_PACK.md)
-- **Tệp Metrics Pack (Google Docs - Đã cấp quyền xem):** [https://docs.google.com/document/d/1vLearn-Metrics-Pack-2A202601381-LeThiThuy/edit?usp=sharing](https://docs.google.com/document/d/1vLearn-Metrics-Pack-2A202601381-LeThiThuy/edit?usp=sharing)
-
 ---
 
 ## 3. Điều tôi mang về áp dụng cho dự án thật
